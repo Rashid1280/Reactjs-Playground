@@ -21,7 +21,7 @@ useEffect(() => {
        
   }, []);
 
-
+const [cartCount, setCartCount] = useState(0)
     return (
         <>
             {/* <h1>My Store With Props</h1>
@@ -54,7 +54,10 @@ useEffect(() => {
           ))
         } */}
 
-{loading?(
+
+
+
+{/* {loading?(
   <h2>Loading...</h2>
 ) : (
 
@@ -64,7 +67,12 @@ products.map(product => (
           <h2>{product.title}</h2>
           <p>₹{product.price}</p>
         </div>
-      )))}
+      )))} */}
+
+ {cartCount == 0 && <p>You have is empty</p>}
+      {cartCount > 0 && <p>You have {cartCount} items</p>}
+      <br />
+      <button onClick={()=>setCartCount(cartCount+1)}>Add Items in cart</button>
 
         </>
     );
