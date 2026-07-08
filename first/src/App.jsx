@@ -1,14 +1,27 @@
 import ProductCard from "./ProductCard";
-import { useState } from "react";
+import { useState, useEffect  } from "react";
 
 function App(){
-     const [count, setCount] = useState(0);
-      const products = [
-  { id: 1, name: "Leather Bag", price: 999 },
-  { id: 2, name: "Wallet", price: 499 },
-  { id: 3, name: "Belt", price: 299 },
-  { id: 4, name: "Comb", price: 49 },
-];
+//      const [count, setCount] = useState(0);
+//       const products = [
+//   { id: 1, name: "Leather Bag", price: 999 },
+//   { id: 2, name: "Wallet", price: 499 },
+//   { id: 3, name: "Belt", price: 299 },
+//   { id: 4, name: "Comb", price: 49 },
+// ];
+
+const [products, setProducts] = useState([]);
+
+const [loading, setLoading] = useState(true);
+useEffect(() => {
+    fetch("https://dummyjson.com/products?limit=5")
+      .then(res => res.json())
+      .then(data => {setProducts(data.products)
+       setLoading(false)});
+       
+  }, []);
+
+
     return (
         <>
             {/* <h1>My Store With Props</h1>
@@ -26,10 +39,11 @@ function App(){
           }}>Remove Items</button></span>
           <br />
           <span><button onClick={()=>setCount(0)}>Clear Items</button></span> */}
-           <h1>My store</h1>
-           <h2>Items in cart: {count}</h2>
-         
+          
 
+
+           {/* <h2>Items in cart: {count}</h2>
+         
         {
           products.map(product =>(
             <div key={product.id}>Mystore
@@ -38,8 +52,19 @@ function App(){
             <button onClick={()=>setCount(count+1)}>Add to cart</button>
             <br /></div>
           ))
-        }
+        } */}
 
+{loading?(
+  <h2>Loading...</h2>
+) : (
+
+products.map(product => (
+
+        <div key={product.id}>
+          <h2>{product.title}</h2>
+          <p>₹{product.price}</p>
+        </div>
+      )))}
 
         </>
     );
