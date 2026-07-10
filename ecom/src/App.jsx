@@ -10,12 +10,14 @@ const App = () => {
   return (
     <>
     <BrowserRouter>
+    <div className="min-vh-100 bg-light">
     <Navbar cartCount={cartCount} />
     <Routes>
         <Route path="/" element={<Home onAddToCart={()=>setCartCount(cartCount+1)}/>}/>
-        <Route path="/cart" element={<Cart/>}/>
+        <Route path="/cart" element={<Cart cartCount={cartCount}/>}/>
         <Route path="/products" element={<Products onAddToCart={()=>setCartCount(cartCount+1)}/>}/>
     </Routes>
+    </div>
     </BrowserRouter>
     </>
   )

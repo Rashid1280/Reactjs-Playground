@@ -16,15 +16,20 @@ const Home = ({onAddToCart}) => {
     prod();
   },[])
   return (
-   <>
-   <h1>Welcome to My Store</h1>
+   <div className="container py-5">
+   <h1 className="display-4 fw-bold text-center mb-2">Welcome to My Store</h1>
+   <p className="text-center text-muted mb-5">Discover our featured products</p>
+   <div className="row row-cols-1 row-cols-md-3 g-4 mb-5">
    {products.map((product)=>(
-    <ProductCard key={product.id} name={product.title} price={product.price} onAddToCart={onAddToCart}/>
+    <div className="col" key={product.id}>
+    <ProductCard name={product.title} price={product.price} image={product.thumbnail} onAddToCart={onAddToCart}/>
+    </div>
    ))}
-<br />
-<Link to={'/products'}>View All</Link>
-
-   </>
+   </div>
+   <div className="text-center">
+   <Link className="btn btn-outline-primary btn-lg px-4" to={'/products'}>View All</Link>
+   </div>
+   </div>
   )
 }
 
