@@ -12,7 +12,7 @@ const App = () => {
     <BrowserRouter>
     <Navbar cartCount={cartCount} />
     <Routes>
-        <Route path="/" element={<Home/>}/>
+        <Route path="/" element={<Home onAddToCart={()=>setCartCount(cartCount+1)}/>}/>
         <Route path="/cart" element={<Cart/>}/>
         <Route path="/products" element={<Products onAddToCart={()=>setCartCount(cartCount+1)}/>}/>
     </Routes>
